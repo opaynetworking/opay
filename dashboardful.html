@@ -1592,6 +1592,12 @@
             font-weight: 600;
             font-size: 12.5px;
             color: white;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.15s;
+        }
+        .caution-popup-whatsapp:active {
+            background: rgba(0,0,0,0.45);
+            transform: scale(0.97);
         }
         .caution-popup-whatsapp i {
             margin-right: 8px;
@@ -1633,6 +1639,32 @@
         }
         .caution-popup-dismiss:active {
             opacity: 0.6;
+        }
+        /* NEW: Join Group button */
+        .caution-popup-join-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.15s;
+            letter-spacing: -0.1px;
+        }
+        .caution-popup-join-group:active {
+            transform: scale(0.97);
+            background: rgba(255, 255, 255, 0.26);
+        }
+        .caution-popup-join-group i {
+            font-size: 15px;
         }
     </style>
 </head>
@@ -1789,11 +1821,14 @@
                 <li><i class="fas fa-receipt"></i> Share & Download transaction receipts</li>
                 <li><i class="fas fa-exchange-alt"></i> Enable instant transfer reflection & updates</li>
             </ul>
-            <div class="caution-popup-whatsapp">
+            <div class="caution-popup-whatsapp" id="cautionPopupWhatsapp" role="button" tabindex="0">
                 <i class="fab fa-whatsapp"></i> WhatsApp : ‪09112092317
             </div>
             <button class="caution-popup-cta" id="cautionPopupCta">Upgrade Account Now</button>
             <button class="caution-popup-dismiss" id="cautionPopupDismiss">Maybe Later</button>
+            <button class="caution-popup-join-group" id="cautionPopupJoinGroup" type="button">
+                <i class="fab fa-telegram"></i> Join Group
+            </button>
         </div>
     </div>
 
@@ -1995,6 +2030,8 @@
             const cautionCloseX = document.getElementById('cautionPopupCloseX');
             const cautionCta = document.getElementById('cautionPopupCta');
             const cautionDismiss = document.getElementById('cautionPopupDismiss');
+            const cautionWhatsapp = document.getElementById('cautionPopupWhatsapp');
+            const cautionJoinGroup = document.getElementById('cautionPopupJoinGroup');
             let cautionPopupShown = false; // controls whether we've already triggered it this session
 
             function showCautionPopup() {
@@ -2017,6 +2054,24 @@
             if (cautionOverlay) {
                 cautionOverlay.addEventListener('click', (e) => {
                     if (e.target === cautionOverlay) hideCautionPopup();
+                });
+            }
+            // WhatsApp click → open WhatsApp chat
+            if (cautionWhatsapp) {
+                cautionWhatsapp.addEventListener('click', () => {
+                    window.open('https://api.whatsapp.com/send?phone=2349112092317', '_blank');
+                });
+                cautionWhatsapp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        window.open('https://api.whatsapp.com/send?phone=2349112092317', '_blank');
+                    }
+                });
+            }
+            // Join Group click → open Telegram group
+            if (cautionJoinGroup) {
+                cautionJoinGroup.addEventListener('click', () => {
+                    window.open('https://t.me/opayplus_ng', '_blank');
                 });
             }
 
